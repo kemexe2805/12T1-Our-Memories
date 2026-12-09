@@ -60,7 +60,7 @@
                 required
             >
 
-            <label for="loginMember">Tên thành viên trong danh sách lớp</label>
+            <label for="loginMember">Họ tên của bạn (học sinh hoặc giáo viên chủ nhiệm)</label>
             <select id="loginMember" required>
                 <option value="">Chọn tên của bạn</option>
                 <option value="1">Lê Bảo Ngọc</option>
@@ -126,7 +126,7 @@
                 placeholder="Nhập họ và tên"
                 required
             >
-            <label for="registerMember">Tên thành viên trong danh sách lớp</label>
+            <label for="registerMember">Họ tên của bạn (học sinh hoặc giáo viên chủ nhiệm)</label>
             <select id="registerMember" required>
                 <option value="">Chọn tên của bạn</option>
                 <option value="1">Lê Bảo Ngọc</option>
@@ -376,6 +376,7 @@
                 <span>Giáo viên chủ nhiệm</span>
                 <h3>Lê Loan Anh</h3>
                 <p>Người dẫn dắt và đồng hành cùng 12T1.</p>
+                <button id="teacherProfileBtn" class="teacher-profile-button" type="button" hidden>Chỉnh sửa hồ sơ của cô</button>
             </div>
         </div>
         <div class="member-container" id="memberContainer">
@@ -600,6 +601,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const authMessage = document.getElementById("authMessage");
     const toast = document.getElementById("toast");
     const profileBtn = document.getElementById("profileBtn");
+    const teacherProfileBtn = document.getElementById("teacherProfileBtn");
     const profileOverlay = document.getElementById("profileOverlay");
     const profileClose = document.getElementById("profileClose");
     const profileCancel = document.getElementById("profileCancel");
@@ -661,6 +663,9 @@ document.addEventListener("DOMContentLoaded", function() {
         loginBtn.dataset.authenticated = "true";
         loginBtn.title = "Đăng xuất tài khoản";
         profileBtn.hidden = !currentMember;
+        if (teacherProfileBtn) {
+            teacherProfileBtn.hidden = !member || String(member.member_no) !== "39";
+        }
         document.querySelectorAll(".delete-memory").forEach(function(button) {
             button.hidden = button.dataset.ownerId !== (currentUser ? currentUser.id : "");
         });
@@ -673,6 +678,9 @@ document.addEventListener("DOMContentLoaded", function() {
         delete loginBtn.dataset.authenticated;
         loginBtn.removeAttribute("title");
         profileBtn.hidden = true;
+        if (teacherProfileBtn) {
+            teacherProfileBtn.hidden = true;
+        }
         document.querySelectorAll(".delete-memory").forEach(function(button) {
             button.hidden = true;
         });
@@ -826,7 +834,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     function openProfile() {
         if (!currentUser || !currentMember) {
-            showToast("Tài khoản chưa chọn tên thành viên. Hãy đăng ký bằng tên của bạn.");
+            showToast("Tài khoản chưa chọn họ tên. Hãy đăng ký bằng tên của bạn.");
             return;
         }
         profileForm.reset();
@@ -871,6 +879,9 @@ document.addEventListener("DOMContentLoaded", function() {
     profileClose.addEventListener("click", closeProfile);
     profileCancel.addEventListener("click", closeProfile);
     profileBtn.addEventListener("click", openProfile);
+    if (teacherProfileBtn) {
+        teacherProfileBtn.addEventListener("click", openProfile);
+    }
     addMemoryBtn.addEventListener("click", function() {
         if (!currentUser) {
             showAuthForMemoryUpload();

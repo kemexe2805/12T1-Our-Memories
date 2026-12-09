@@ -501,6 +501,22 @@ header button:hover {
     line-height: 1.5;
 }
 
+.teacher-profile-button {
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: 1px solid #c9aa45;
+    border-radius: 12px;
+    background: #fff7d6;
+    color: #765700;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.teacher-profile-button[hidden] {
+    display: none;
+}
+
 /* Responsive - giao diện điện thoại */
 
 @media (max-width: 768px) {
@@ -1423,6 +1439,12 @@ body.dark-theme {
 
 .dark-theme .teacher-info p {
     color: #b6ccdc;
+}
+
+.dark-theme .teacher-profile-button {
+    border-color: #a28743;
+    background: #51482a;
+    color: #f7dfa0;
 }
 
 .memory-contribute {
