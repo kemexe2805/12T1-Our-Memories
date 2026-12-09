@@ -370,6 +370,14 @@
             <input id="memberSearch" type="search" placeholder="Nhập tên thành viên..." autocomplete="off">
             <p id="memberSearchStatus" role="status" aria-live="polite"></p>
         </div>
+        <div class="teacher-card" id="teacherCard" data-member-no="39">
+            <div class="teacher-avatar">👩‍🏫</div>
+            <div class="teacher-info">
+                <span>Giáo viên chủ nhiệm</span>
+                <h3>Lê Loan Anh</h3>
+                <p>Người dẫn dắt và đồng hành cùng 12T1.</p>
+            </div>
+        </div>
         <div class="member-container" id="memberContainer">
             <div class="member-card">
                 <div class="member-avatar">👨‍🎓</div>
@@ -393,14 +401,14 @@
             </div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trần Phát</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Võ Quốc Bảo</h3><p>Thành viên</p></div>
-            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Huỳnh Biên</h3><p>Thủ quỹ</p></div>
+            <div class="member-card" data-member-no="7"><div class="member-avatar">👨‍🎓</div><h3>Phan Huỳnh Biên</h3><p>Thủ quỹ</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trịnh Thị Kim Cương</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Đoàn Quốc Đảm</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trương Văn Đồng</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Lý Quốc Hội</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Bùi Đức Huy</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Ngọc Huyền</h3><p>Tổ trưởng tổ 2</p></div>
-            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Quách Nguyễn Hữu Lộc</h3><p>Tổ trưởng tổ 1</p></div>
+            <div class="member-card" data-member-no="14"><div class="member-avatar">👨‍🎓</div><h3>Quách Nguyễn Hữu Lộc</h3><p>Tổ trưởng tổ 1</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Bùi Yến Nhi</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lâm Thoại Như</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Trần Ái Như</h3><p>Thành viên</p></div>
@@ -424,8 +432,7 @@
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trần Thảo Uyên</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Dương Bảo Vy</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Thảo Vy</h3><p>Thành viên</p></div>
-            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Phạm Ngọc Yến</h3><p>Thành viên</p></div>
-            <div class="member-card"><div class="member-avatar">👩‍🏫</div><h3>Lê Loan Anh</h3><p>Giáo viên chủ nhiệm</p></div>
+            <div class="member-card" data-member-no="38"><div class="member-avatar">👩‍🎓</div><h3>Phạm Ngọc Yến</h3><p>Thành viên</p></div>
         </div>
     </section>
     <!-- Lightbox xem ảnh và video -->
@@ -725,6 +732,33 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function renderMemberRecord(member) {
+        if (String(member.member_no) === "39") {
+            const teacherCard = document.getElementById("teacherCard");
+            if (!teacherCard) {
+                return;
+            }
+            teacherCard.querySelector("h3").textContent = member.display_name;
+            const role = teacherCard.querySelector("span");
+            if (role) {
+                role.textContent = member.role;
+            }
+            const avatar = teacherCard.querySelector(".teacher-avatar");
+            avatar.replaceChildren();
+            if (member.avatar_path) {
+                const image = document.createElement("img");
+                image.src = getAvatarUrl(member.avatar_path);
+                image.alt = "Ảnh đại diện của " + member.display_name;
+                image.loading = "lazy";
+                avatar.appendChild(image);
+            } else {
+                avatar.textContent = "👩‍🏫";
+            }
+            const bio = teacherCard.querySelector(".teacher-info p");
+            if (bio) {
+                bio.textContent = member.bio || "Người dẫn dắt và đồng hành cùng 12T1.";
+            }
+            return;
+        }
         const card = memberCards.find(function(item) {
             return item.dataset.memberNo === String(member.member_no);
         });
@@ -1560,11 +1594,19 @@ document.addEventListener("DOMContentLoaded", function() {
                 visibleCount += 1;
             }
         });
+        const teacherCard = document.getElementById("teacherCard");
+        if (teacherCard) {
+            const matches = normalizeText(teacherCard.textContent).includes(query);
+            teacherCard.hidden = !matches;
+            if (matches) {
+                visibleCount += 1;
+            }
+        }
         memberSearchStatus.textContent = query
-            ? "Tìm thấy " + visibleCount + " thành viên."
-            : memberCards.length + " thành viên trong lớp.";
+            ? "Tìm thấy " + visibleCount + " người."
+            : "38 thành viên + 1 giáo viên chủ nhiệm.";
     });
-    memberSearchStatus.textContent = memberCards.length + " thành viên trong lớp.";
+    memberSearchStatus.textContent = "38 thành viên + 1 giáo viên chủ nhiệm.";
 
     const themeToggle = document.getElementById("themeToggle");
     const savedTheme = localStorage.getItem("memories-theme");

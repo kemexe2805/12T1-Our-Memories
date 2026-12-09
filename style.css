@@ -442,6 +442,65 @@ header button:hover {
     color: #718096;
 }
 
+.teacher-card {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto 28px;
+    padding: 24px 28px;
+    align-items: center;
+    gap: 18px;
+    text-align: left;
+    border: 1px solid #d3b96a;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fffbea, #edf7ff);
+    box-shadow: 0 10px 30px rgba(138, 112, 38, 0.14);
+}
+
+.teacher-card[hidden] {
+    display: none;
+}
+
+.teacher-avatar {
+    display: flex;
+    flex: 0 0 82px;
+    width: 82px;
+    height: 82px;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #f6e8a9;
+    box-shadow: 0 5px 18px rgba(138, 112, 38, 0.18);
+    font-size: 40px;
+    overflow: hidden;
+}
+
+.teacher-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.teacher-info span {
+    color: #a47b18;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.teacher-info h3 {
+    margin: 5px 0 4px;
+    color: #285078;
+}
+
+.teacher-info p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
 /* Responsive - giao diện điện thoại */
 
 @media (max-width: 768px) {
@@ -1353,6 +1412,19 @@ body.dark-theme {
     color: #b6ccdc;
 }
 
+.dark-theme .teacher-card {
+    border-color: #9a7d3e;
+    background: linear-gradient(135deg, #3a3524, #20394d);
+}
+
+.dark-theme .teacher-info h3 {
+    color: #e0edf5;
+}
+
+.dark-theme .teacher-info p {
+    color: #b6ccdc;
+}
+
 .memory-contribute {
     display: flex;
     align-items: center;
@@ -1502,6 +1574,17 @@ body.dark-theme {
 }
 
 @media (max-width: 480px) {
+    .teacher-card {
+        flex-direction: column;
+        padding: 22px 18px;
+        text-align: center;
+    }
+
+    .memory-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
     .profile-box {
         padding: 28px 20px;
     }

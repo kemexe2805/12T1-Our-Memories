@@ -137,8 +137,14 @@ insert into public.class_members (member_no, display_name, role) values
     (39, 'Lê Loan Anh', 'Giáo viên chủ nhiệm')
 on conflict (member_no) do nothing;
 
-update public.class_members set role = 'Thủ quỹ' where member_no = 7;
-update public.class_members set role = 'Tổ trưởng tổ 1' where member_no = 14;
+update public.class_members
+set display_name = 'Phan Huỳnh Biên',
+    role = 'Thủ quỹ'
+where member_no = 7;
+update public.class_members
+set display_name = 'Quách Nguyễn Hữu Lộc',
+    role = 'Tổ trưởng tổ 1'
+where member_no = 14;
 update public.class_members
 set display_name = 'Lê Loan Anh',
     role = 'Giáo viên chủ nhiệm'
