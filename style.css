@@ -1373,6 +1373,45 @@ body.dark-theme {
     font-size: 13px;
 }
 
+.memory-search {
+    display: flex;
+    max-width: 520px;
+    margin: 18px auto 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.memory-search label {
+    flex: 0 0 auto;
+    color: #385875;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.memory-search input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d9e7f3;
+    border-radius: 10px;
+    background: #f8fbff;
+    color: #17476b;
+}
+
+.delete-memory {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #d89b94;
+    border-radius: 12px;
+    background: #fff3f1;
+    color: #9c3d32;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-memory[hidden] {
+    display: none;
+}
+
 .memory-feed-status {
     margin-top: 16px;
     color: #a44a3f;
@@ -1438,6 +1477,22 @@ body.dark-theme {
 .dark-theme .memory-file-preview {
     border-color: #466780;
     background: #15283a;
+}
+
+.dark-theme .memory-search label {
+    color: #e0edf5;
+}
+
+.dark-theme .memory-search input {
+    border-color: #466780;
+    background: #15283a;
+    color: #e0edf5;
+}
+
+.dark-theme .delete-memory {
+    border-color: #84615a;
+    background: #3b2927;
+    color: #ffc7be;
 }
 
 .dark-theme .memory-upload-box input[type="file"] {

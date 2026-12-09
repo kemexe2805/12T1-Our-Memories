@@ -101,6 +101,7 @@
                 <option value="36">Dương Bảo Vy</option>
                 <option value="37">Lê Thảo Vy</option>
                 <option value="38">Phạm Ngọc Yến</option>
+                <option value="39">Lê Loan Anh</option>
             </select>
 
             <label for="loginPassword">Mật khẩu</label>
@@ -166,6 +167,7 @@
                 <option value="36">Dương Bảo Vy</option>
                 <option value="37">Lê Thảo Vy</option>
                 <option value="38">Phạm Ngọc Yến</option>
+                <option value="39">Lê Loan Anh</option>
             </select>
 
             <label for="registerEmail">Email</label>
@@ -279,6 +281,10 @@
                 <button class="auth-submit" id="addMemoryBtn" type="button">＋ Thêm ảnh / video kỷ niệm</button>
                 <span>Thành viên đăng nhập có thể chia sẻ kỷ niệm với cả lớp.</span>
             </div>
+            <div class="memory-search">
+                <label for="memorySearch">Tìm kỷ niệm</label>
+                <input id="memorySearch" type="search" placeholder="Nhập tiêu đề hoặc lời nhắn..." autocomplete="off">
+            </div>
             <p class="memory-feed-status" id="memoryFeedStatus" role="status" aria-live="polite" hidden></p>
         </div>
         <div class="memory-container" id="memoryContainer">
@@ -387,14 +393,14 @@
             </div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trần Phát</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Võ Quốc Bảo</h3><p>Thành viên</p></div>
-            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Huỳnh Biên</h3><p>Tổ trưởng tổ 1</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Huỳnh Biên</h3><p>Thủ quỹ</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trịnh Thị Kim Cương</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Đoàn Quốc Đảm</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trương Văn Đồng</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Lý Quốc Hội</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Bùi Đức Huy</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Ngọc Huyền</h3><p>Tổ trưởng tổ 2</p></div>
-            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Quách Nguyễn Hữu Lộc</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Quách Nguyễn Hữu Lộc</h3><p>Tổ trưởng tổ 1</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Bùi Yến Nhi</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lâm Thoại Như</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Trần Ái Như</h3><p>Thành viên</p></div>
@@ -419,6 +425,7 @@
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Dương Bảo Vy</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Thảo Vy</h3><p>Thành viên</p></div>
             <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Phạm Ngọc Yến</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🏫</div><h3>Lê Loan Anh</h3><p>Giáo viên chủ nhiệm</p></div>
         </div>
     </section>
     <!-- Lightbox xem ảnh và video -->
@@ -647,6 +654,9 @@ document.addEventListener("DOMContentLoaded", function() {
         loginBtn.dataset.authenticated = "true";
         loginBtn.title = "Đăng xuất tài khoản";
         profileBtn.hidden = !currentMember;
+        document.querySelectorAll(".delete-memory").forEach(function(button) {
+            button.hidden = button.dataset.ownerId !== (currentUser ? currentUser.id : "");
+        });
     }
 
     function setSignedOut() {
@@ -656,6 +666,9 @@ document.addEventListener("DOMContentLoaded", function() {
         delete loginBtn.dataset.authenticated;
         loginBtn.removeAttribute("title");
         profileBtn.hidden = true;
+        document.querySelectorAll(".delete-memory").forEach(function(button) {
+            button.hidden = true;
+        });
     }
 
     function showAuthForMemoryUpload() {
@@ -1174,6 +1187,15 @@ document.addEventListener("DOMContentLoaded", function() {
         shareButton.textContent = "Chia sẻ kỷ niệm";
 
         info.append(title, caption, date, shareButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete-memory";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Xóa bài của tôi";
+        deleteButton.dataset.memoryId = memory.id;
+        deleteButton.dataset.mediaPath = memory.media_path;
+        deleteButton.dataset.ownerId = memory.owner_id;
+        deleteButton.hidden = !(currentUser && memory.owner_id === currentUser.id);
+        info.appendChild(deleteButton);
         card.append(mediaFrame, info);
         document.getElementById("memoryContainer").prepend(card);
         window.refreshMemoryLightboxItems();
@@ -1185,7 +1207,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         const { data, error } = await supabaseClient
             .from("class_memories")
-            .select("id, title, caption, media_path, media_type, created_at")
+            .select("id, owner_id, title, caption, media_path, media_type, created_at")
             .order("created_at", { ascending: false });
         if (error) {
             memoryFeedStatus.hidden = false;
@@ -1197,6 +1219,21 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     loadCommunityMemories();
+
+    const memorySearch = document.getElementById("memorySearch");
+    if (memorySearch) {
+        memorySearch.addEventListener("input", function() {
+            const query = normalizeText(memorySearch.value.trim());
+            let visibleCount = 0;
+            document.querySelectorAll("#memoryContainer .community-memory-card").forEach(function(card) {
+                const matches = normalizeText(card.textContent).includes(query);
+                card.hidden = !matches;
+                if (matches) {
+                    visibleCount += 1;
+                }
+            });
+        });
+    }
 
     memoryFile.addEventListener("change", function() {
         resetMemoryUploadPreview();
@@ -1226,6 +1263,35 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
+    async function compressMemoryImage(file) {
+        const bitmap = await createImageBitmap(file);
+        if (bitmap.width > 4096 || bitmap.height > 4096 || bitmap.width * bitmap.height > 16000000) {
+            bitmap.close();
+            throw new Error("Ảnh có độ phân giải quá lớn. Hãy chọn ảnh tối đa 16 megapixel.");
+        }
+        const maxSize = 1920;
+        const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext("2d");
+        if (!context) {
+            bitmap.close();
+            throw new Error("Trình duyệt không thể tối ưu ảnh.");
+        }
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        return new Promise(function(resolve, reject) {
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    reject(new Error("Không thể tối ưu ảnh. Hãy chọn ảnh khác."));
+                    return;
+                }
+                resolve(blob);
+            }, "image/webp", 0.78);
+        });
+    }
+
     memoryUploadForm.addEventListener("submit", async function(event) {
         event.preventDefault();
         if (!supabaseClient || !currentUser) {
@@ -1241,6 +1307,8 @@ document.addEventListener("DOMContentLoaded", function() {
         }
 
         let uploadedPath = null;
+        let uploadFile = file;
+        let progressTimer = null;
         let recordSaved = false;
         let cleanupErrorMessage = "";
         memoryUploadSubmit.disabled = true;
@@ -1249,6 +1317,11 @@ document.addEventListener("DOMContentLoaded", function() {
         memoryUploadMessage.classList.remove("is-error");
         try {
             const mediaType = validateMemoryFile(file);
+            if (mediaType === "image") {
+                memoryUploadMessage.textContent = "Đang tối ưu ảnh để tải nhanh hơn...";
+                uploadFile = await compressMemoryImage(file);
+            }
+
             const extensionByType = {
                 "image/jpeg": "jpg",
                 "image/png": "png",
@@ -1257,12 +1330,24 @@ document.addEventListener("DOMContentLoaded", function() {
                 "video/webm": "webm",
                 "video/quicktime": "mov"
             };
+            if (mediaType === "image") {
+                extensionByType["image/webp"] = "webp";
+            }
             const fileName = crypto.randomUUID() + "." + extensionByType[file.type];
-            const filePath = currentUser.id + "/" + fileName;
+            const uploadName = mediaType === "image"
+                ? crypto.randomUUID() + ".webp"
+                : fileName;
+            const filePath = currentUser.id + "/" + uploadName;
+            let uploadPercent = 8;
+            progressTimer = window.setInterval(function() {
+                uploadPercent = Math.min(88, uploadPercent + 4);
+                memoryUploadMessage.textContent =
+                    "Đang tải lên kỷ niệm... " + uploadPercent + "%";
+            }, 450);
             const { error: uploadError } = await supabaseClient.storage
                 .from("class-memories")
-                .upload(filePath, file, {
-                    contentType: file.type,
+                .upload(filePath, uploadFile, {
+                    contentType: mediaType === "image" ? "image/webp" : file.type,
                     cacheControl: "3600",
                     upsert: false
                 });
@@ -1280,7 +1365,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     media_path: filePath,
                     media_type: mediaType
                 })
-                .select("id, title, caption, media_path, media_type, created_at")
+                .select("id, owner_id, title, caption, media_path, media_type, created_at")
                 .single();
             if (error) {
                 throw error;
@@ -1305,6 +1390,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 "Không thể đăng kỷ niệm: " + error.message + cleanupErrorMessage;
             memoryUploadMessage.classList.add("is-error");
         } finally {
+            if (progressTimer) {
+                window.clearInterval(progressTimer);
+            }
             memoryUploadSubmit.disabled = false;
             memoryUploadSubmit.textContent = "Đăng kỷ niệm";
         }
@@ -1498,6 +1586,42 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     document.addEventListener("click", async function(event) {
+        const deleteButton = event.target.closest(".delete-memory");
+        if (deleteButton) {
+            if (!currentUser || deleteButton.dataset.ownerId !== currentUser.id) {
+                showToast("Chỉ tác giả mới có thể xóa kỷ niệm này.");
+                return;
+            }
+            if (!window.confirm("Bạn có chắc muốn xóa kỷ niệm này không?")) {
+                return;
+            }
+            deleteButton.disabled = true;
+            try {
+                const { error: tableError } = await supabaseClient
+                    .from("class_memories")
+                    .delete()
+                    .eq("id", deleteButton.dataset.memoryId)
+                    .eq("owner_id", currentUser.id);
+                if (tableError) {
+                    throw tableError;
+                }
+                const { error: storageError } = await supabaseClient.storage
+                    .from("class-memories")
+                    .remove([deleteButton.dataset.mediaPath]);
+                if (storageError) {
+                    console.error("Không xóa được tệp media:", storageError);
+                }
+                deleteButton.closest(".memory-card").remove();
+                window.refreshMemoryLightboxItems();
+                showToast("Đã xóa kỷ niệm.");
+            } catch (error) {
+                console.error("Không thể xóa kỷ niệm:", error);
+                deleteButton.disabled = false;
+                showToast("Không thể xóa kỷ niệm: " + error.message);
+            }
+            return;
+        }
+
         const button = event.target.closest(".share-memory");
         if (!button) {
             return;

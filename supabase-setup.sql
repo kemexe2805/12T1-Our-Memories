@@ -80,7 +80,7 @@ create trigger enforce_profile_insert
     execute function public.enforce_profile_insert();
 
 create table if not exists public.class_members (
-    member_no smallint primary key check (member_no between 1 and 38),
+    member_no smallint primary key check (member_no between 1 and 39),
     auth_user_id uuid unique references auth.users(id) on delete set null,
     display_name text not null check (char_length(btrim(display_name)) between 1 and 80),
     role text not null default 'Thành viên',
@@ -89,6 +89,12 @@ create table if not exists public.class_members (
     updated_at timestamptz not null default now()
 );
 
+alter table public.class_members
+    drop constraint if exists class_members_member_no_check;
+alter table public.class_members
+    add constraint class_members_member_no_check
+    check (member_no between 1 and 39);
+
 insert into public.class_members (member_no, display_name, role) values
     (1, 'Lê Bảo Ngọc', 'Lớp trưởng'),
     (2, 'Phan Ngọc Chắt', 'Lớp phó'),
@@ -96,14 +102,14 @@ insert into public.class_members (member_no, display_name, role) values
     (4, 'Đặng Tâm Như', 'Phó văn nghệ'),
     (5, 'Trần Phát', 'Thành viên'),
     (6, 'Võ Quốc Bảo', 'Thành viên'),
-    (7, 'Phan Huỳnh Biên', 'Tổ trưởng tổ 1'),
+    (7, 'Phan Huỳnh Biên', 'Thủ quỹ'),
     (8, 'Trịnh Thị Kim Cương', 'Thành viên'),
     (9, 'Đoàn Quốc Đảm', 'Thành viên'),
     (10, 'Trương Văn Đồng', 'Thành viên'),
     (11, 'Lý Quốc Hội', 'Thành viên'),
     (12, 'Phan Bùi Đức Huy', 'Thành viên'),
     (13, 'Nguyễn Ngọc Huyền', 'Tổ trưởng tổ 2'),
-    (14, 'Quách Nguyễn Hữu Lộc', 'Thành viên'),
+    (14, 'Quách Nguyễn Hữu Lộc', 'Tổ trưởng tổ 1'),
     (15, 'Bùi Yến Nhi', 'Thành viên'),
     (16, 'Lâm Thoại Như', 'Thành viên'),
     (17, 'Lê Trần Ái Như', 'Thành viên'),
@@ -127,8 +133,16 @@ insert into public.class_members (member_no, display_name, role) values
     (35, 'Trần Thảo Uyên', 'Thành viên'),
     (36, 'Dương Bảo Vy', 'Thành viên'),
     (37, 'Lê Thảo Vy', 'Thành viên'),
-    (38, 'Phạm Ngọc Yến', 'Thành viên')
+    (38, 'Phạm Ngọc Yến', 'Thành viên'),
+    (39, 'Lê Loan Anh', 'Giáo viên chủ nhiệm')
 on conflict (member_no) do nothing;
+
+update public.class_members set role = 'Thủ quỹ' where member_no = 7;
+update public.class_members set role = 'Tổ trưởng tổ 1' where member_no = 14;
+update public.class_members
+set display_name = 'Lê Loan Anh',
+    role = 'Giáo viên chủ nhiệm'
+where member_no = 39;
 
 alter table public.class_members enable row level security;
 revoke all on table public.class_members from anon, authenticated;
@@ -312,10 +326,11 @@ create table if not exists public.class_memories (
 
 alter table public.class_memories enable row level security;
 revoke all on table public.class_memories from anon, authenticated;
-grant select (id, title, caption, media_path, media_type, created_at)
+grant select (id, owner_id, title, caption, media_path, media_type, created_at)
     on table public.class_memories to anon, authenticated;
 grant insert (owner_id, title, caption, media_path, media_type)
     on table public.class_memories to authenticated;
+grant delete on table public.class_memories to authenticated;
 
 drop policy if exists "Anyone can view class memories" on public.class_memories;
 create policy "Anyone can view class memories"
@@ -333,6 +348,13 @@ create policy "Approved members can add class memories"
         owner_id = (select auth.uid())
         and split_part(media_path, '/', 1) = (select auth.uid())::text
     );
+
+drop policy if exists "Members can delete their own class memories" on public.class_memories;
+create policy "Members can delete their own class memories"
+    on public.class_memories
+    for delete
+    to authenticated
+    using (owner_id = (select auth.uid()));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
@@ -365,6 +387,15 @@ create policy "Approved members can upload class memory files"
     );
 
 drop policy if exists "Members can remove unlinked class memory files" on storage.objects;
+drop policy if exists "Members can delete their own class memory files" on storage.objects;
+create policy "Members can delete their own class memory files"
+    on storage.objects
+    for delete
+    to authenticated
+    using (
+        bucket_id = 'class-memories'
+        and (storage.foldername(name))[1] = (select auth.uid())::text
+    );
 create policy "Members can remove unlinked class memory files"
     on storage.objects
     for delete
