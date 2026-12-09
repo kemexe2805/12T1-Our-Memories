@@ -269,7 +269,7 @@ values (
     'class-avatars',
     'class-avatars',
     true,
-    5242880,
+    20971520,
     array['image/jpeg', 'image/png', 'image/webp']
 )
 on conflict (id) do update
@@ -323,12 +323,21 @@ create policy "Members can delete their own class avatar"
 create table if not exists public.class_memories (
     id uuid primary key default gen_random_uuid(),
     owner_id uuid not null references auth.users(id) on delete cascade,
-    title text not null check (char_length(btrim(title)) between 1 and 100),
-    caption text not null default '' check (char_length(caption) <= 300),
+    title text not null check (char_length(btrim(title)) between 1 and 150),
+    caption text not null default '' check (char_length(caption) <= 500),
     media_path text not null unique,
     media_type text not null check (media_type in ('image', 'video')),
     created_at timestamptz not null default now()
 );
+
+alter table public.class_memories
+    drop constraint if exists class_memories_title_check,
+    drop constraint if exists class_memories_caption_check;
+alter table public.class_memories
+    add constraint class_memories_title_check
+        check (char_length(btrim(title)) between 1 and 150),
+    add constraint class_memories_caption_check
+        check (char_length(caption) <= 500);
 
 alter table public.class_memories enable row level security;
 revoke all on table public.class_memories from anon, authenticated;
@@ -367,7 +376,7 @@ values (
     'class-memories',
     'class-memories',
     true,
-    52428800,
+    209715200,
     array['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'video/quicktime']
 )
 on conflict (id) do update

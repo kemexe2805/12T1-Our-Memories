@@ -213,7 +213,7 @@
                 <div class="profile-avatar-preview" id="profileAvatarPreview" aria-label="Ảnh đại diện hiện tại">👤</div>
                 <label for="profileAvatar">Ảnh đại diện</label>
                 <input id="profileAvatar" type="file" accept="image/png,image/jpeg,image/webp">
-                <small>JPG, PNG hoặc WebP; tối đa 5 MB. Ảnh sẽ được thu nhỏ trước khi tải lên.</small>
+                <small>JPG, PNG hoặc WebP; tối đa 20 MB. Ảnh sẽ được thu nhỏ trước khi tải lên.</small>
             </div>
             <label for="profileName">Tên hiển thị</label>
             <input id="profileName" type="text" maxlength="80" required>
@@ -237,12 +237,12 @@
         </div>
         <form id="memoryUploadForm">
             <label for="memoryTitle">Tiêu đề</label>
-            <input id="memoryTitle" type="text" maxlength="100" placeholder="Ví dụ: Ngày hội thể thao" required>
+            <input id="memoryTitle" type="text" maxlength="150" placeholder="Ví dụ: Ngày hội thể thao" required>
             <label for="memoryCaption">Lời nhắn (không bắt buộc)</label>
-            <textarea id="memoryCaption" maxlength="300" rows="3" placeholder="Kể một chút về khoảnh khắc này..."></textarea>
+            <textarea id="memoryCaption" maxlength="500" rows="3" placeholder="Kể một chút về khoảnh khắc này..."></textarea>
             <label for="memoryFile">Chọn ảnh hoặc video</label>
             <input id="memoryFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required>
-            <small class="memory-upload-hint">Ảnh tối đa 10 MB; video tối đa 50 MB. Hỗ trợ JPG, PNG, WebP, MP4, WebM và MOV.</small>
+            <small class="memory-upload-hint">Ảnh tối đa 40 MB; video tối đa 200 MB. Hỗ trợ JPG, PNG, WebP, MP4, WebM và MOV.</small>
             <div class="memory-file-preview" id="memoryFilePreview" hidden></div>
             <p id="memoryUploadMessage" role="status" aria-live="polite"></p>
             <div class="profile-actions">
@@ -1204,9 +1204,9 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!isImage && !isVideo) {
             throw new Error("Định dạng chưa được hỗ trợ. Hãy chọn JPG, PNG, WebP, MP4, WebM hoặc MOV.");
         }
-        const maxSize = isImage ? 10 * 1024 * 1024 : 50 * 1024 * 1024;
+        const maxSize = isImage ? 40 * 1024 * 1024 : 200 * 1024 * 1024;
         if (file.size > maxSize) {
-            throw new Error(isImage ? "Ảnh vượt quá giới hạn 10 MB." : "Video vượt quá giới hạn 50 MB.");
+            throw new Error(isImage ? "Ảnh vượt quá giới hạn 40 MB." : "Video vượt quá giới hạn 200 MB.");
         }
         return isImage ? "image" : "video";
     }
@@ -1309,13 +1309,6 @@ document.addEventListener("DOMContentLoaded", function() {
         memoryUploadMessage.textContent = "";
         memoryUploadMessage.classList.remove("is-error");
         const file = memoryFile.files[0];
-        const title = memoryTitle.value.trim();
-        if (!title) {
-            memoryUploadMessage.textContent = "Vui lòng nhập tiêu đề kỷ niệm.";
-            memoryUploadMessage.classList.add("is-error");
-            memoryTitle.focus();
-            return;
-        }
         if (!file) {
             return;
         }
@@ -1341,11 +1334,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     async function compressMemoryImage(file) {
         const bitmap = await createImageBitmap(file);
-        if (bitmap.width > 4096 || bitmap.height > 4096 || bitmap.width * bitmap.height > 16000000) {
-            bitmap.close();
-            throw new Error("Ảnh có độ phân giải quá lớn. Hãy chọn ảnh tối đa 16 megapixel.");
-        }
-        const maxSize = 1920;
+        const maxSize = 2560;
         const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.round(bitmap.width * scale));
@@ -1379,6 +1368,13 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!file) {
             memoryUploadMessage.textContent = "Vui lòng chọn ảnh hoặc video.";
             memoryUploadMessage.classList.add("is-error");
+            return;
+        }
+        const title = memoryTitle.value.trim();
+        if (!title) {
+            memoryUploadMessage.textContent = "Vui lòng nhập tiêu đề kỷ niệm.";
+            memoryUploadMessage.classList.add("is-error");
+            memoryTitle.focus();
             return;
         }
 
@@ -1488,9 +1484,9 @@ document.addEventListener("DOMContentLoaded", function() {
             profileMessage.classList.add("is-error");
             return;
         }
-        if (file.size > 5 * 1024 * 1024) {
+        if (file.size > 20 * 1024 * 1024) {
             profileAvatar.value = "";
-            profileMessage.textContent = "Ảnh vượt quá giới hạn 5 MB.";
+            profileMessage.textContent = "Ảnh vượt quá giới hạn 20 MB.";
             profileMessage.classList.add("is-error");
             return;
         }
@@ -1499,10 +1495,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     async function compressAvatar(file) {
         const bitmap = await createImageBitmap(file);
-        if (bitmap.width > 4096 || bitmap.height > 4096 || bitmap.width * bitmap.height > 16000000) {
-            bitmap.close();
-            throw new Error("Ảnh có độ phân giải quá lớn. Hãy chọn ảnh tối đa 16 megapixel.");
-        }
         const maxSize = 512;
         const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
         const canvas = document.createElement("canvas");
