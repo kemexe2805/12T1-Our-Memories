@@ -43,6 +43,9 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 
     padding: 18px 40px;
     margin: -40px -40px 50px;
@@ -517,6 +520,38 @@ header button:hover {
     display: none;
 }
 
+.hero-stats {
+    display: flex;
+    max-width: 560px;
+    margin: 28px auto 0;
+    justify-content: center;
+    gap: 12px;
+}
+
+.hero-stats div {
+    min-width: 150px;
+    padding: 12px 10px;
+    border: 1px solid rgba(37, 138, 194, 0.14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62);
+}
+
+.hero-stats strong,
+.hero-stats span {
+    display: block;
+}
+
+.hero-stats strong {
+    color: #12649b;
+    font-size: 21px;
+}
+
+.hero-stats span {
+    margin-top: 2px;
+    color: #64849a;
+    font-size: 12px;
+}
+
 /* Responsive - giao diện điện thoại */
 
 @media (max-width: 768px) {
@@ -839,6 +874,39 @@ header button:hover {
 }
 
 @media (max-width: 480px) {
+    .menu-toggle {
+        display: inline-flex;
+    }
+
+    header nav {
+        display: none;
+    }
+
+    header nav.is-open {
+        display: flex;
+        order: 4;
+    }
+
+    .header-actions {
+        margin-left: auto;
+    }
+
+    .header-actions #profileBtn {
+        max-width: 118px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .hero-stats {
+        gap: 6px;
+    }
+
+    .hero-stats div {
+        min-width: 0;
+        flex: 1;
+        padding: 10px 5px;
+    }
     .auth-box {
         padding: 28px 22px;
     }
@@ -849,6 +917,15 @@ header button:hover {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
 }
 
 .header-actions .theme-toggle {
@@ -1438,6 +1515,19 @@ body.dark-theme {
 }
 
 .dark-theme .teacher-info p {
+    color: #b6ccdc;
+}
+
+.dark-theme .hero-stats div {
+    border-color: #466780;
+    background: rgba(32, 57, 77, 0.78);
+}
+
+.dark-theme .hero-stats strong {
+    color: #aee0ff;
+}
+
+.dark-theme .hero-stats span {
     color: #b6ccdc;
 }
 

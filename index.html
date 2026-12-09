@@ -21,6 +21,7 @@
             <a href="#memories">Album ảnh</a>
             <a href="#members">Thành viên</a>
         </nav>
+        <button id="menuToggle" class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
         <div class="header-actions">
             <button id="themeToggle" class="theme-toggle" type="button" aria-label="Bật giao diện tối" aria-pressed="false">🌙</button>
             <button id="profileBtn" class="profile-button" type="button" hidden>Hồ sơ của tôi</button>
@@ -266,6 +267,11 @@
                 câu chuyện và kỷ niệm đẹp nhất 
                 của tập thể lớp 12T1.
             </p>
+            <div class="hero-stats" aria-label="Thông tin nhanh của lớp">
+                <div><strong>38</strong><span>Thành viên</span></div>
+                <div><strong>1</strong><span>Giáo viên chủ nhiệm</span></div>
+                <div><strong>∞</strong><span>Kỷ niệm lớp</span></div>
+            </div>
             <a href="#memories" class="hero-button">
                 Khám phá kỷ niệm
             </a>
@@ -591,6 +597,24 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
     const supabaseClient = window.supabaseClient;
+    const menuToggle = document.getElementById("menuToggle");
+    const headerNav = document.querySelector("header nav");
+    if (menuToggle && headerNav) {
+        menuToggle.addEventListener("click", function() {
+            const open = headerNav.classList.toggle("is-open");
+            menuToggle.setAttribute("aria-expanded", String(open));
+            menuToggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
+            menuToggle.textContent = open ? "×" : "☰";
+        });
+        headerNav.querySelectorAll("a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                headerNav.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Mở menu");
+                menuToggle.textContent = "☰";
+            });
+        });
+    }
     const loginBtn = document.getElementById("loginBtn");
     const authOverlay = document.getElementById("authOverlay");
     const authClose = document.getElementById("authClose");
@@ -1285,6 +1309,13 @@ document.addEventListener("DOMContentLoaded", function() {
         memoryUploadMessage.textContent = "";
         memoryUploadMessage.classList.remove("is-error");
         const file = memoryFile.files[0];
+        const title = memoryTitle.value.trim();
+        if (!title) {
+            memoryUploadMessage.textContent = "Vui lòng nhập tiêu đề kỷ niệm.";
+            memoryUploadMessage.classList.add("is-error");
+            memoryTitle.focus();
+            return;
+        }
         if (!file) {
             return;
         }
@@ -1405,7 +1436,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 .from("class_memories")
                 .insert({
                     owner_id: currentUser.id,
-                    title: memoryTitle.value.trim(),
+                    title: title,
                     caption: memoryCaption.value.trim(),
                     media_path: filePath,
                     media_type: mediaType
