@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>12T1 - Our Memories</title>
+        <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+        <script src="supabase.js" defer></script>
+    </head>
+    <body>
+     <!--Thanh điều hướng-->
+     <header>
+        <div class="logo">
+            <h2>12T1</h2>
+            <span>OUR MEMORIES</span>
+        </div>
+        <nav>
+            <a href="#">Trang chủ</a>
+            <a href="#timeline">Dòng thời gian</a>
+            <a href="#memories">Album ảnh</a>
+            <a href="#members">Thành viên</a>
+        </nav>
+        <div class="header-actions">
+            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Bật giao diện tối" aria-pressed="false">🌙</button>
+            <button id="profileBtn" class="profile-button" type="button" hidden>Hồ sơ của tôi</button>
+            <button id="loginBtn" type="button">Đăng nhập</button>
+        </div>
+     </header>
+     <!-- Khung đăng nhập và đăng ký -->
+<div class="auth-overlay" id="authOverlay" hidden>
+    <div class="auth-box">
+        <button class="auth-close" id="authClose" type="button">
+            &times;
+        </button>
+
+        <div class="auth-heading">
+            <span>12T1 - OUR MEMORIES</span>
+            <h2>Chào mừng bạn!</h2>
+            <p>Đăng nhập để cùng lưu giữ thanh xuân 12T1.</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" id="showLogin" class="active">
+                Đăng nhập
+            </button>
+
+            <button type="button" id="showRegister">
+                Đăng ký
+            </button>
+        </div>
+
+        <!-- Form đăng nhập -->
+        <form id="loginForm">
+            <label for="loginEmail">Email</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Nhập email của bạn"
+                required
+            >
+
+            <label for="loginMember">Tên thành viên trong danh sách lớp</label>
+            <select id="loginMember" required>
+                <option value="">Chọn tên của bạn</option>
+                <option value="1">Lê Bảo Ngọc</option>
+                <option value="2">Phan Ngọc Chắt</option>
+                <option value="3">Nguyễn Khánh Duy</option>
+                <option value="4">Đặng Tâm Như</option>
+                <option value="5">Trần Phát</option>
+                <option value="6">Võ Quốc Bảo</option>
+                <option value="7">Phan Huỳnh Biên</option>
+                <option value="8">Trịnh Thị Kim Cương</option>
+                <option value="9">Đoàn Quốc Đảm</option>
+                <option value="10">Trương Văn Đồng</option>
+                <option value="11">Lý Quốc Hội</option>
+                <option value="12">Phan Bùi Đức Huy</option>
+                <option value="13">Nguyễn Ngọc Huyền</option>
+                <option value="14">Quách Nguyễn Hữu Lộc</option>
+                <option value="15">Bùi Yến Nhi</option>
+                <option value="16">Lâm Thoại Như</option>
+                <option value="17">Lê Trần Ái Như</option>
+                <option value="18">Lư Ý Như</option>
+                <option value="19">Nguyễn Yến Như</option>
+                <option value="20">Lê Minh Nhứt</option>
+                <option value="21">Đặng Trường Phát</option>
+                <option value="22">Dương Phong Phú</option>
+                <option value="23">Huỳnh Minh Phú</option>
+                <option value="24">Lê Thái Phú</option>
+                <option value="25">Nguyễn Chúc Quỳnh</option>
+                <option value="26">Phan Như Quỳnh</option>
+                <option value="27">Phan Như Quỳnh</option>
+                <option value="28">Nguyễn Trần Quốc Thịnh</option>
+                <option value="29">Nguyễn Minh Thư</option>
+                <option value="30">Nguyễn Thị Anh Thư</option>
+                <option value="31">Trịnh Hoài Thương</option>
+                <option value="32">Trịnh Thị Thùy Trân</option>
+                <option value="33">Ngô Tú Trinh</option>
+                <option value="34">Nguyễn Thanh Tuyền</option>
+                <option value="35">Trần Thảo Uyên</option>
+                <option value="36">Dương Bảo Vy</option>
+                <option value="37">Lê Thảo Vy</option>
+                <option value="38">Phạm Ngọc Yến</option>
+            </select>
+
+            <label for="loginPassword">Mật khẩu</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Nhập mật khẩu"
+                required
+            >
+
+            <button type="submit" class="auth-submit">
+                Đăng nhập
+            </button>
+        </form>
+
+        <!-- Form đăng ký -->
+        <form id="registerForm" hidden>
+            <label for="registerName">Họ và tên</label>
+            <input
+                type="text"
+                id="registerName"
+                placeholder="Nhập họ và tên"
+                required
+            >
+            <label for="registerMember">Tên thành viên trong danh sách lớp</label>
+            <select id="registerMember" required>
+                <option value="">Chọn tên của bạn</option>
+                <option value="1">Lê Bảo Ngọc</option>
+                <option value="2">Phan Ngọc Chắt</option>
+                <option value="3">Nguyễn Khánh Duy</option>
+                <option value="4">Đặng Tâm Như</option>
+                <option value="5">Trần Phát</option>
+                <option value="6">Võ Quốc Bảo</option>
+                <option value="7">Phan Huỳnh Biên</option>
+                <option value="8">Trịnh Thị Kim Cương</option>
+                <option value="9">Đoàn Quốc Đảm</option>
+                <option value="10">Trương Văn Đồng</option>
+                <option value="11">Lý Quốc Hội</option>
+                <option value="12">Phan Bùi Đức Huy</option>
+                <option value="13">Nguyễn Ngọc Huyền</option>
+                <option value="14">Quách Nguyễn Hữu Lộc</option>
+                <option value="15">Bùi Yến Nhi</option>
+                <option value="16">Lâm Thoại Như</option>
+                <option value="17">Lê Trần Ái Như</option>
+                <option value="18">Lư Ý Như</option>
+                <option value="19">Nguyễn Yến Như</option>
+                <option value="20">Lê Minh Nhứt</option>
+                <option value="21">Đặng Trường Phát</option>
+                <option value="22">Dương Phong Phú</option>
+                <option value="23">Huỳnh Minh Phú</option>
+                <option value="24">Lê Thái Phú</option>
+                <option value="25">Nguyễn Chúc Quỳnh</option>
+                <option value="26">Phan Như Quỳnh</option>
+                <option value="27">Phan Như Quỳnh</option>
+                <option value="28">Nguyễn Trần Quốc Thịnh</option>
+                <option value="29">Nguyễn Minh Thư</option>
+                <option value="30">Nguyễn Thị Anh Thư</option>
+                <option value="31">Trịnh Hoài Thương</option>
+                <option value="32">Trịnh Thị Thùy Trân</option>
+                <option value="33">Ngô Tú Trinh</option>
+                <option value="34">Nguyễn Thanh Tuyền</option>
+                <option value="35">Trần Thảo Uyên</option>
+                <option value="36">Dương Bảo Vy</option>
+                <option value="37">Lê Thảo Vy</option>
+                <option value="38">Phạm Ngọc Yến</option>
+            </select>
+
+            <label for="registerEmail">Email</label>
+            <input
+                type="email"
+                id="registerEmail"
+                placeholder="Nhập email"
+                required
+            >
+
+            <label for="registerPassword">Mật khẩu</label>
+            <input
+                type="password"
+                id="registerPassword"
+                placeholder="Tạo mật khẩu"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" class="auth-submit">
+                Tạo tài khoản
+            </button>
+        </form>
+
+        <p id="authMessage" role="status"></p>
+
+        <p class="auth-note">
+            Chọn đúng tên của bạn để tự quản lý hồ sơ và đăng bài.
+        </p>
+    </div>
+</div>
+<div class="profile-overlay" id="profileOverlay" hidden>
+    <section class="profile-box" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <button class="auth-close" id="profileClose" type="button" aria-label="Đóng hồ sơ">&times;</button>
+        <div class="profile-heading">
+            <span>THÀNH VIÊN 12T1</span>
+            <h2 id="profileTitle">Chỉnh sửa hồ sơ</h2>
+            <p>Thông tin này sẽ hiển thị trên thẻ thành viên của bạn.</p>
+        </div>
+        <form id="profileForm">
+            <div class="profile-avatar-editor">
+                <div class="profile-avatar-preview" id="profileAvatarPreview" aria-label="Ảnh đại diện hiện tại">👤</div>
+                <label for="profileAvatar">Ảnh đại diện</label>
+                <input id="profileAvatar" type="file" accept="image/png,image/jpeg,image/webp">
+                <small>JPG, PNG hoặc WebP; tối đa 5 MB. Ảnh sẽ được thu nhỏ trước khi tải lên.</small>
+            </div>
+            <label for="profileName">Tên hiển thị</label>
+            <input id="profileName" type="text" maxlength="80" required>
+            <label for="profileBio">Giới thiệu ngắn</label>
+            <textarea id="profileBio" maxlength="240" rows="3" placeholder="Một chút về bạn..."></textarea>
+            <p id="profileMessage" role="status" aria-live="polite"></p>
+            <div class="profile-actions">
+                <button class="profile-cancel" id="profileCancel" type="button">Hủy</button>
+                <button class="auth-submit" type="submit">Lưu hồ sơ</button>
+            </div>
+        </form>
+    </section>
+</div>
+<div class="profile-overlay" id="memoryUploadOverlay" hidden>
+    <section class="profile-box memory-upload-box" role="dialog" aria-modal="true" aria-labelledby="memoryUploadTitle">
+        <button class="auth-close" id="memoryUploadClose" type="button" aria-label="Đóng">&times;</button>
+        <div class="profile-heading">
+            <span>CHIA SẺ KỶ NIỆM</span>
+            <h2 id="memoryUploadTitle">Thêm ảnh hoặc video</h2>
+            <p>Kỷ niệm của bạn sẽ hiển thị công khai trong album lớp.</p>
+        </div>
+        <form id="memoryUploadForm">
+            <label for="memoryTitle">Tiêu đề</label>
+            <input id="memoryTitle" type="text" maxlength="100" placeholder="Ví dụ: Ngày hội thể thao" required>
+            <label for="memoryCaption">Lời nhắn (không bắt buộc)</label>
+            <textarea id="memoryCaption" maxlength="300" rows="3" placeholder="Kể một chút về khoảnh khắc này..."></textarea>
+            <label for="memoryFile">Chọn ảnh hoặc video</label>
+            <input id="memoryFile" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" required>
+            <small class="memory-upload-hint">Ảnh tối đa 10 MB; video tối đa 50 MB. Hỗ trợ JPG, PNG, WebP, MP4, WebM và MOV.</small>
+            <div class="memory-file-preview" id="memoryFilePreview" hidden></div>
+            <p id="memoryUploadMessage" role="status" aria-live="polite"></p>
+            <div class="profile-actions">
+                <button class="profile-cancel" id="memoryUploadCancel" type="button">Hủy</button>
+                <button class="auth-submit" id="memoryUploadSubmit" type="submit">Đăng kỷ niệm</button>
+            </div>
+        </form>
+    </section>
+</div>
+      <!--Baner chào mừng-->
+      <section class="hero">
+
+        <div class="hero-content">
+            <span class="hero-tag">WELCOME TO OUR CLASS</span>
+
+            <h1>12T1 - OUR MEMORIES</h1>
+
+            <h2>THANH XUÂN CÒN MÃI</h2>
+
+            <p>
+                Nơi lưu giữ khoảnh khắc, 
+                câu chuyện và kỷ niệm đẹp nhất 
+                của tập thể lớp 12T1.
+            </p>
+            <a href="#memories" class="hero-button">
+                Khám phá kỷ niệm
+            </a>
+        </div>
+      </section>
+      <!--Khu vực kỷ niệm-->
+      <section class="memories" id="memories">
+        <div class="section-heading">
+            <span>OUR JOURNEY</span>
+            <h2>Những kỷ niệm đáng nhớ</h2>
+            <p>Mỗi khoảnh khắc đều là một phần thanh xuân của chúng ta.</p>
+            <div class="memory-contribute">
+                <button class="auth-submit" id="addMemoryBtn" type="button">＋ Thêm ảnh / video kỷ niệm</button>
+                <span>Thành viên đăng nhập có thể chia sẻ kỷ niệm với cả lớp.</span>
+            </div>
+            <p class="memory-feed-status" id="memoryFeedStatus" role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="memory-container" id="memoryContainer">
+            <div class="memory-card">
+                <div class="memory-image memory-1">
+                    <video src="images/20-11.MOV" muted preload="metadata" controls playsinline
+                        aria-label="Kỷ niệm ngày 20/11"></video>
+                    <button class="media-expand" type="button" aria-label="Mở rộng video Tri ân thầy cô">⤢</button>
+                </div>
+                <div class="memory-info">
+                    <h3>Tri ân thầy cô</h3>
+                    <p>Những khoảnh khắc ý nghĩa bên thầy cô và bạn bè.</p>
+                    <button class="share-memory" type="button">Chia sẻ kỷ niệm</button>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <div class="memory-image memory-2">
+                    <video src="images/the-thao.MOV" muted preload="metadata" controls playsinline
+                        aria-label="Ngày hội thể thao"></video>
+                    <button class="media-expand" type="button" aria-label="Mở rộng video Ngày hội thể thao">⤢</button>
+                </div>
+                <div class="memory-info">
+                    <h3>Ngày hội thể thao</h3>
+                    <p>Cùng nhau thi đấu, cổ vũ và tạo nên kỷ niệm</p>
+                    <button class="share-memory" type="button">Chia sẻ kỷ niệm</button>
+                </div>
+            </div>
+            <div class="memory-card">
+                <div class="memory-image memory-3">
+                    <img src="images/hoat-dong.JPEG" alt="Hoạt động tập thể">
+                    <button class="media-expand" type="button" aria-label="Phóng to ảnh Hoạt động tập thể">⤢</button>
+                </div>
+                <div class="memory-info">
+                    <h3>Hoạt động tập thể</h3>
+                    <p>Những chuyến đi và khoảnh khắc không thể quên.</p>
+                    <button class="share-memory" type="button">Chia sẻ kỷ niệm</button>
+                </div>
+            </div>
+
+        </div>
+      </section>
+<!--Dòng thời gian thanh xuân-->
+<section class="timeline" id="timeline">
+    <div class="section-heading">
+        <span>MEMORIES</span>
+        <h2>Dòng thời gian thanh xuân</h2>
+    </div>
+    <div class="timeline-container">
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span>Năm học 2023 - 2024</span>
+                <h3>Những ngày đầu 12T1</h3>
+                <p>Chúng mình bắt đầu hành trình học tập và gắn kết thành một tập thể.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span>Hành trình cùng nhau</span>
+                <h3>Kỷ niệm không thể quên</h3>
+                <p>Những buổi học, hoạt động tập thể và khoảnh khắc vui vẻ cùng nhau.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <span>Thanh xuân mãi xanh</span>
+                <h3>Kỷ niệm của 12T1</h3>
+                <p>Mãi lưu giữ tình bạn, nỗ lực và những ký ức đẹp nhất của chúng ta.</p>
+            </div>
+        </div>
+    </div>
+    </section>
+    <!--Khu vực thành viên-->
+    <section class="members" id="members">
+        <div class="section-heading">
+            <span>OUR CLASS</span>
+            <h2>Thành viên lớp 12T1</h2>
+            <p>Mỗi thành viên đều góp phần tạo nên những kỷ niệm đáng nhớ.</p>
+            <p class="member-data-status" id="memberDataStatus" role="status" hidden></p>
+        </div>
+        <div class="member-search">
+            <label for="memberSearch">Tìm bạn trong lớp</label>
+            <input id="memberSearch" type="search" placeholder="Nhập tên thành viên..." autocomplete="off">
+            <p id="memberSearchStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="member-container" id="memberContainer">
+            <div class="member-card">
+                <div class="member-avatar">👨‍🎓</div>
+                <h3>Lê Bảo Ngọc</h3>
+                <p>Lớp trưởng</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">👩‍🎓</div>
+                <h3>Phan Ngọc Chắt</h3>
+                <p>Lớp phó</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">👩‍🎓</div>
+                <h3>Nguyễn Khánh Duy</h3>
+                <p>Bí thư</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">👩‍🎓</div>
+                <h3>Đặng Tâm Như</h3>
+                <p>Phó văn nghệ</p>
+            </div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trần Phát</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Võ Quốc Bảo</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Huỳnh Biên</h3><p>Tổ trưởng tổ 1</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trịnh Thị Kim Cương</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Đoàn Quốc Đảm</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Trương Văn Đồng</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Lý Quốc Hội</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Phan Bùi Đức Huy</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Ngọc Huyền</h3><p>Tổ trưởng tổ 2</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Quách Nguyễn Hữu Lộc</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Bùi Yến Nhi</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lâm Thoại Như</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Trần Ái Như</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lư Ý Như</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Yến Như</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Lê Minh Nhứt</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Đặng Trường Phát</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Dương Phong Phú</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Huỳnh Minh Phú</h3><p>Tổ trưởng tổ 3</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Lê Thái Phú</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Chúc Quỳnh</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Phan Như Quỳnh</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Phan Như Quỳnh</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👨‍🎓</div><h3>Nguyễn Trần Quốc Thịnh</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Minh Thư</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Thị Anh Thư</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trịnh Hoài Thương</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trịnh Thị Thùy Trân</h3><p>Tổ trưởng tổ 4</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Ngô Tú Trinh</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Nguyễn Thanh Tuyền</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Trần Thảo Uyên</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Dương Bảo Vy</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Lê Thảo Vy</h3><p>Thành viên</p></div>
+            <div class="member-card"><div class="member-avatar">👩‍🎓</div><h3>Phạm Ngọc Yến</h3><p>Thành viên</p></div>
+        </div>
+    </section>
+    <!-- Lightbox xem ảnh và video -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
+        aria-label="Xem kỷ niệm" aria-hidden="true">
+        <button class="lightbox-close" type="button" aria-label="Đóng">&times;</button>
+        <button class="lightbox-nav lightbox-prev" type="button" aria-label="Kỷ niệm trước">‹</button>
+        <img alt="" id="lightbox-image">
+        <button class="lightbox-nav lightbox-next" type="button" aria-label="Kỷ niệm tiếp theo">›</button>
+        <span class="lightbox-counter" id="lightboxCounter" aria-live="polite"></span>
+        <p class="lightbox-message" id="lightboxMessage" role="status" aria-live="polite"></p>
+    </div>
+    <button class="back-to-top" id="backToTop" type="button" aria-label="Lên đầu trang">↑</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer">
+        <p>12T1 - Our Memories · Lưu giữ thanh xuân, kết nối hôm nay.</p>
+    </footer>
+    <script>
+        let mediaItems = Array.from(document.querySelectorAll(
+            ".memory-image img, .memory-image video"
+        ));
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        const closeButton = document.querySelector(".lightbox-close");
+        const previousButton = document.querySelector(".lightbox-prev");
+        const nextButton = document.querySelector(".lightbox-next");
+        const lightboxCounter = document.getElementById("lightboxCounter");
+        const lightboxMessage = document.getElementById("lightboxMessage");
+        let lightboxVideo = null;
+        let activeMedia = null;
+        let activeMediaTrigger = null;
+        let activeMediaIndex = -1;
+
+        function showLightboxMedia(index) {
+            activeMediaIndex = (index + mediaItems.length) % mediaItems.length;
+            const item = mediaItems[activeMediaIndex];
+            activeMedia = item;
+            lightbox.classList.add("active");
+            lightbox.setAttribute("aria-hidden", "false");
+            lightboxCounter.textContent = (activeMediaIndex + 1) + " / " + mediaItems.length;
+            lightboxMessage.textContent = "";
+
+            if (item.tagName === "IMG") {
+                if (lightboxVideo) {
+                    lightboxVideo.pause();
+                    lightboxVideo.removeAttribute("src");
+                    lightboxVideo.load();
+                    lightboxVideo.style.display = "none";
+                }
+
+                lightboxImage.src = item.currentSrc || item.src;
+                lightboxImage.alt = item.alt;
+                lightboxImage.style.display = "block";
+            } else {
+                lightboxImage.removeAttribute("src");
+                lightboxImage.style.display = "none";
+
+                if (!lightboxVideo) {
+                    lightboxVideo = document.createElement("video");
+                    lightboxVideo.controls = true;
+                    lightboxVideo.playsInline = true;
+                    lightbox.appendChild(lightboxVideo);
+                }
+
+                lightboxVideo.src = item.currentSrc || item.src;
+                lightboxVideo.style.display = "block";
+                lightboxVideo.play().catch(function(error) {
+                    if (error.name === "NotSupportedError") {
+                        lightboxMessage.textContent =
+                            "Trình duyệt không hỗ trợ video MOV này. Hãy đổi video sang MP4 (H.264) để phát trên nhiều thiết bị hơn.";
+                    } else if (error.name !== "NotAllowedError" && error.name !== "AbortError") {
+                        console.error("Không thể phát video kỷ niệm.", error);
+                    }
+                });
+            }
+
+        }
+
+        function openLightbox(item) {
+            showLightboxMedia(mediaItems.indexOf(item));
+            closeButton.focus();
+        }
+
+        function closeLightbox() {
+            if (!lightbox.classList.contains("active")) {
+                return;
+            }
+
+            lightbox.classList.remove("active");
+            lightbox.setAttribute("aria-hidden", "true");
+
+            if (lightboxVideo) {
+                lightboxVideo.pause();
+                lightboxVideo.removeAttribute("src");
+                lightboxVideo.load();
+                lightboxVideo.style.display = "none";
+            }
+
+            lightboxImage.removeAttribute("src");
+            lightboxImage.style.display = "block";
+            lightboxCounter.textContent = "";
+            lightboxMessage.textContent = "";
+
+            if (activeMediaTrigger) {
+                activeMediaTrigger.focus();
+                activeMedia = null;
+                activeMediaTrigger = null;
+                activeMediaIndex = -1;
+            }
+        }
+
+        window.refreshMemoryLightboxItems = function() {
+            mediaItems = Array.from(document.querySelectorAll(
+                ".memory-image img, .memory-image video"
+            ));
+        };
+
+        document.addEventListener("click", function(event) {
+            const button = event.target.closest("[data-media-open], .media-expand");
+            if (!button) {
+                return;
+            }
+            const item = button.closest(".memory-image").querySelector("img, video");
+            window.refreshMemoryLightboxItems();
+            activeMediaTrigger = button;
+            openLightbox(item);
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+        previousButton.addEventListener("click", function() {
+            showLightboxMedia(activeMediaIndex - 1);
+        });
+        nextButton.addEventListener("click", function() {
+            showLightboxMedia(activeMediaIndex + 1);
+        });
+
+        lightbox.addEventListener("click", function(event) {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape" && lightbox.classList.contains("active")) {
+                closeLightbox();
+            } else if (lightbox.classList.contains("active") && event.key === "ArrowLeft") {
+                event.preventDefault();
+                showLightboxMedia(activeMediaIndex - 1);
+            } else if (lightbox.classList.contains("active") && event.key === "ArrowRight") {
+                event.preventDefault();
+                showLightboxMedia(activeMediaIndex + 1);
+            }
+        });
+    </script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const supabaseClient = window.supabaseClient;
+    const loginBtn = document.getElementById("loginBtn");
+    const authOverlay = document.getElementById("authOverlay");
+    const authClose = document.getElementById("authClose");
+    const showLogin = document.getElementById("showLogin");
+    const showRegister = document.getElementById("showRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authMessage = document.getElementById("authMessage");
+    const toast = document.getElementById("toast");
+    const profileBtn = document.getElementById("profileBtn");
+    const profileOverlay = document.getElementById("profileOverlay");
+    const profileClose = document.getElementById("profileClose");
+    const profileCancel = document.getElementById("profileCancel");
+    const profileForm = document.getElementById("profileForm");
+    const profileAvatar = document.getElementById("profileAvatar");
+    const profileAvatarPreview = document.getElementById("profileAvatarPreview");
+    const profileName = document.getElementById("profileName");
+    const profileBio = document.getElementById("profileBio");
+    const profileMessage = document.getElementById("profileMessage");
+    const memberDataStatus = document.getElementById("memberDataStatus");
+    const addMemoryBtn = document.getElementById("addMemoryBtn");
+    const memoryUploadOverlay = document.getElementById("memoryUploadOverlay");
+    const memoryUploadClose = document.getElementById("memoryUploadClose");
+    const memoryUploadCancel = document.getElementById("memoryUploadCancel");
+    const memoryUploadForm = document.getElementById("memoryUploadForm");
+    const memoryTitle = document.getElementById("memoryTitle");
+    const memoryCaption = document.getElementById("memoryCaption");
+    const memoryFile = document.getElementById("memoryFile");
+    const memoryFilePreview = document.getElementById("memoryFilePreview");
+    const memoryUploadMessage = document.getElementById("memoryUploadMessage");
+    const memoryUploadSubmit = document.getElementById("memoryUploadSubmit");
+    const memoryFeedStatus = document.getElementById("memoryFeedStatus");
+    let currentUser = null;
+    let currentMember = null;
+    let memberCards = [];
+    let previewObjectUrl = null;
+    let memoryPreviewObjectUrl = null;
+
+    function setAuthMessage(message, isError) {
+        authMessage.textContent = message;
+        authMessage.classList.toggle("is-error", Boolean(isError));
+    }
+
+    function closeAuth() {
+        authOverlay.hidden = true;
+        setAuthMessage("", false);
+        loginBtn.focus();
+    }
+
+    function showLoginTab() {
+        loginForm.hidden = false;
+        registerForm.hidden = true;
+        showLogin.classList.add("active");
+        showRegister.classList.remove("active");
+        setAuthMessage("", false);
+    }
+
+    function showRegisterTab() {
+        loginForm.hidden = true;
+        registerForm.hidden = false;
+        showLogin.classList.remove("active");
+        showRegister.classList.add("active");
+        setAuthMessage("", false);
+    }
+
+    function setSignedIn(userName, member) {
+        currentMember = member || null;
+        loginBtn.textContent = userName ? "Đăng xuất · " + userName : "Đăng xuất";
+        loginBtn.dataset.authenticated = "true";
+        loginBtn.title = "Đăng xuất tài khoản";
+        profileBtn.hidden = !currentMember;
+    }
+
+    function setSignedOut() {
+        currentUser = null;
+        currentMember = null;
+        loginBtn.textContent = "Đăng nhập";
+        delete loginBtn.dataset.authenticated;
+        loginBtn.removeAttribute("title");
+        profileBtn.hidden = true;
+    }
+
+    function showAuthForMemoryUpload() {
+        memoryUploadOverlay.hidden = true;
+        authOverlay.hidden = false;
+        showLoginTab();
+        document.getElementById("loginEmail").focus();
+    }
+
+    function resetMemoryUploadPreview() {
+        if (memoryPreviewObjectUrl) {
+            URL.revokeObjectURL(memoryPreviewObjectUrl);
+            memoryPreviewObjectUrl = null;
+        }
+        memoryFilePreview.replaceChildren();
+        memoryFilePreview.hidden = true;
+    }
+
+    function closeMemoryUpload() {
+        memoryUploadOverlay.hidden = true;
+        memoryUploadForm.reset();
+        memoryUploadMessage.textContent = "";
+        memoryUploadMessage.classList.remove("is-error");
+        resetMemoryUploadPreview();
+        addMemoryBtn.focus();
+    }
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        window.clearTimeout(showToast.timeoutId);
+        showToast.timeoutId = window.setTimeout(function() {
+            toast.classList.remove("is-visible");
+        }, 2800);
+    }
+
+    function getAvatarUrl(path) {
+        if (!path || !supabaseClient) {
+            return "";
+        }
+        return supabaseClient.storage.from("class-avatars").getPublicUrl(path).data.publicUrl;
+    }
+
+    async function getOwnMember(user) {
+        const { data, error } = await supabaseClient
+            .from("class_members")
+            .select("member_no, auth_user_id, display_name, role, bio, avatar_path")
+            .eq("auth_user_id", user.id)
+            .maybeSingle();
+        if (error) {
+            throw error;
+        }
+        return data;
+    }
+
+    function renderMemberRecord(member) {
+        const card = memberCards.find(function(item) {
+            return item.dataset.memberNo === String(member.member_no);
+        });
+        if (!card) {
+            return;
+        }
+
+        card.querySelector("h3").textContent = member.display_name;
+        const role = card.querySelector(".member-role");
+        if (role) {
+            role.textContent = member.role;
+        }
+        const avatar = card.querySelector(".member-avatar");
+        if (!avatar.dataset.defaultAvatar) {
+            avatar.dataset.defaultAvatar = avatar.textContent.trim();
+        }
+        avatar.replaceChildren();
+        if (member.avatar_path) {
+            const image = document.createElement("img");
+            image.src = getAvatarUrl(member.avatar_path);
+            image.alt = "Ảnh đại diện của " + member.display_name;
+            image.loading = "lazy";
+            avatar.appendChild(image);
+        } else {
+            avatar.textContent = avatar.dataset.defaultAvatar || "👤";
+        }
+
+        let bio = card.querySelector(".member-bio");
+        if (member.bio) {
+            if (!bio) {
+                bio = document.createElement("p");
+                bio.className = "member-bio";
+                card.appendChild(bio);
+            }
+            bio.textContent = member.bio;
+        } else if (bio) {
+            bio.remove();
+        }
+    }
+
+    function showProfileAvatar(path) {
+        if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
+        }
+        profileAvatarPreview.replaceChildren();
+        if (!path) {
+            profileAvatarPreview.textContent = "👤";
+            return;
+        }
+        const image = document.createElement("img");
+        image.src = path.indexOf("blob:") === 0 ? path : getAvatarUrl(path);
+        image.alt = "Ảnh đại diện xem trước";
+        profileAvatarPreview.appendChild(image);
+        if (path.indexOf("blob:") === 0) {
+            previewObjectUrl = path;
+        }
+    }
+
+    function closeProfile() {
+        profileOverlay.hidden = true;
+        showProfileAvatar(currentMember ? currentMember.avatar_path : "");
+        profileBtn.focus();
+    }
+
+    function openProfile() {
+        if (!currentUser || !currentMember) {
+            showToast("Tài khoản chưa chọn tên thành viên. Hãy đăng ký bằng tên của bạn.");
+            return;
+        }
+        profileForm.reset();
+        profileName.value = currentMember.display_name;
+        profileBio.value = currentMember.bio || "";
+        profileMessage.textContent = "";
+        profileMessage.classList.remove("is-error");
+        showProfileAvatar(currentMember.avatar_path);
+        profileOverlay.hidden = false;
+        profileName.focus();
+    }
+
+    loginBtn.addEventListener("click", async function() {
+        if (loginBtn.dataset.authenticated === "true") {
+            if (!supabaseClient) {
+                showToast("Không thể kết nối Supabase. Vui lòng tải lại trang.");
+                return;
+            }
+            loginBtn.disabled = true;
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) {
+                    throw error;
+                }
+                setSignedOut();
+                showToast("Bạn đã đăng xuất.");
+            } catch (error) {
+                console.error("Lỗi đăng xuất:", error);
+                showToast("Không thể đăng xuất: " + error.message);
+            } finally {
+                loginBtn.disabled = false;
+            }
+            return;
+        }
+
+        authOverlay.hidden = false;
+        showLoginTab();
+        document.getElementById("loginEmail").focus();
+    });
+
+    authClose.addEventListener("click", closeAuth);
+    profileClose.addEventListener("click", closeProfile);
+    profileCancel.addEventListener("click", closeProfile);
+    profileBtn.addEventListener("click", openProfile);
+    addMemoryBtn.addEventListener("click", function() {
+        if (!currentUser) {
+            showAuthForMemoryUpload();
+            return;
+        }
+        memoryUploadForm.reset();
+        memoryUploadMessage.textContent = "";
+        memoryUploadMessage.classList.remove("is-error");
+        resetMemoryUploadPreview();
+        memoryUploadOverlay.hidden = false;
+        memoryTitle.focus();
+    });
+    memoryUploadClose.addEventListener("click", closeMemoryUpload);
+    memoryUploadCancel.addEventListener("click", closeMemoryUpload);
+    memoryUploadOverlay.addEventListener("click", function(event) {
+        if (event.target === memoryUploadOverlay) {
+            closeMemoryUpload();
+        }
+    });
+    profileOverlay.addEventListener("click", function(event) {
+        if (event.target === profileOverlay) {
+            closeProfile();
+        }
+    });
+    authOverlay.addEventListener("click", function(event) {
+        if (event.target === authOverlay) {
+            closeAuth();
+        }
+    });
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && !authOverlay.hidden) {
+            closeAuth();
+        }
+        if (event.key === "Escape" && !profileOverlay.hidden) {
+            closeProfile();
+        }
+        if (event.key === "Escape" && !memoryUploadOverlay.hidden) {
+            closeMemoryUpload();
+        }
+    });
+    showLogin.addEventListener("click", showLoginTab);
+    showRegister.addEventListener("click", showRegisterTab);
+
+    registerForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!supabaseClient) {
+            setAuthMessage("Không kết nối được Supabase. Hãy kiểm tra mạng rồi tải lại trang.", true);
+            return;
+        }
+
+        const submitButton = registerForm.querySelector("[type='submit']");
+        submitButton.disabled = true;
+        setAuthMessage("Đang tạo tài khoản...", false);
+        const fullName = document.getElementById("registerName").value.trim();
+        const memberNo = Number(document.getElementById("registerMember").value);
+        const email = document.getElementById("registerEmail").value.trim();
+        const password = document.getElementById("registerPassword").value;
+        if (!memberNo) {
+            setAuthMessage("Vui lòng chọn tên thành viên của bạn.", true);
+            submitButton.disabled = false;
+            return;
+        }
+
+        try {
+            const { data, error } = await supabaseClient.auth.signUp({
+                email: email,
+                password: password,
+                options: { data: { full_name: fullName, member_no: memberNo } }
+            });
+            if (error) {
+                throw error;
+            }
+
+            if (data.session && data.user) {
+                const { error: profileError } = await supabaseClient
+                    .from("profiles")
+                    .insert({
+                        id: data.user.id,
+                        full_name: fullName,
+                        status: "approved"
+                    });
+                if (profileError) {
+                    await supabaseClient.auth.signOut();
+                    throw new Error("Tài khoản đã tạo nhưng chưa lưu được hồ sơ. Hãy thử đăng ký lại hoặc liên hệ người quản lý trang.");
+                }
+                const { error: claimError } = await supabaseClient.rpc("claim_class_member", {
+                    p_member_no: memberNo
+                });
+                if (claimError) {
+                    await supabaseClient.auth.signOut();
+                    throw new Error("Tài khoản đã tạo nhưng không thể liên kết thành viên: " + claimError.message);
+                }
+                await supabaseClient.auth.signOut();
+            }
+
+            registerForm.reset();
+            setAuthMessage(
+                data.session
+                    ? "Đăng ký thành công. Bạn có thể đăng nhập và sử dụng tài khoản ngay."
+                    : "Tài khoản đã được tạo. Nếu trang yêu cầu xác nhận email, hãy mở liên kết trong email rồi đăng nhập.",
+                false
+            );
+        } catch (error) {
+            console.error("Lỗi đăng ký:", error);
+            setAuthMessage("Không thể đăng ký: " + error.message, true);
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    async function verifyProfile(user) {
+        const { data: profile, error } = await supabaseClient
+            .from("profiles")
+            .select("full_name, status")
+            .eq("id", user.id)
+            .maybeSingle();
+        if (error) {
+            throw error;
+        }
+
+        if (!profile) {
+            const fullName = user.user_metadata && user.user_metadata.full_name
+                ? user.user_metadata.full_name
+                : "Thành viên 12T1";
+            const { error: insertError } = await supabaseClient
+                .from("profiles")
+                .insert({ id: user.id, full_name: fullName, status: "approved" });
+            if (insertError) {
+                throw insertError;
+            }
+            return null;
+        }
+        return profile;
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!supabaseClient) {
+            setAuthMessage("Không kết nối được Supabase. Hãy kiểm tra mạng rồi tải lại trang.", true);
+            return;
+        }
+
+        const submitButton = loginForm.querySelector("[type='submit']");
+        submitButton.disabled = true;
+        setAuthMessage("Đang đăng nhập...", false);
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const memberNo = Number(document.getElementById("loginMember").value);
+        if (!memberNo) {
+            setAuthMessage("Vui lòng chọn tên thành viên của bạn.", true);
+            submitButton.disabled = false;
+            return;
+        }
+
+        try {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+            if (error) {
+                throw error;
+            }
+
+            await supabaseClient.auth.updateUser({
+                data: {
+                    member_no: memberNo
+                }
+            });
+
+            let profile;
+            try {
+                profile = await verifyProfile(data.user);
+            } catch (profileError) {
+                await supabaseClient.auth.signOut();
+                throw new Error("Đăng nhập được nhưng không xác minh được hồ sơ. Hãy kiểm tra bảng profiles và quyền truy cập: " + profileError.message);
+            }
+
+            if (!profile) {
+                profile = { full_name: data.user.user_metadata?.full_name || email, status: "approved" };
+            }
+
+            currentUser = data.user;
+            const userName = profile.full_name || email;
+            let member = null;
+            try {
+                await supabaseClient.rpc("claim_class_member", { p_member_no: memberNo });
+                member = await getOwnMember(data.user);
+            } catch (memberError) {
+                console.error("Không thể tải hồ sơ thành viên:", memberError);
+                showToast("Đăng nhập được nhưng chưa tải được hồ sơ thành viên. Hãy kiểm tra cấu hình SQL.");
+            }
+            if (member) {
+                renderMemberRecord(member);
+            }
+            setSignedIn(userName, member);
+            setAuthMessage(
+                member
+                    ? "Đăng nhập thành công. Xin chào " + userName + "!"
+                    : "Đăng nhập thành công. Tài khoản chưa chọn tên thành viên.",
+                false
+            );
+            window.setTimeout(closeAuth, member ? 900 : 1800);
+        } catch (error) {
+            console.error("Lỗi đăng nhập:", error);
+            setAuthMessage("Không thể đăng nhập: " + error.message, true);
+        } finally {
+            submitButton.disabled = false;
+        }
+    });
+
+    if (supabaseClient) {
+        supabaseClient.auth.getSession().then(async function(result) {
+            if (result.error) {
+                console.error("Không thể khôi phục phiên đăng nhập:", result.error);
+                return;
+            }
+            const session = result.data.session;
+            if (!session) {
+                return;
+            }
+            try {
+                const profile = await verifyProfile(session.user);
+                if (profile !== undefined) {
+                    currentUser = session.user;
+                    let member = null;
+                    try {
+                        const memberNo = session.user.user_metadata && session.user.user_metadata.member_no
+                            ? Number(session.user.user_metadata.member_no)
+                            : null;
+                        if (memberNo) {
+                            await supabaseClient.rpc("claim_class_member", { p_member_no: memberNo });
+                        }
+                        member = await getOwnMember(session.user);
+                    } catch (memberError) {
+                        console.error("Không thể tải hồ sơ thành viên:", memberError);
+                        showToast("Chưa thể tải hồ sơ thành viên. Hãy kiểm tra cấu hình SQL.");
+                    }
+                    if (member) {
+                        renderMemberRecord(member);
+                    }
+                    setSignedIn(
+                        profile
+                            ? (profile.full_name || session.user.email)
+                            : (session.user.user_metadata?.full_name || session.user.email),
+                        member
+                    );
+                } else {
+                    await supabaseClient.auth.signOut();
+                }
+            } catch (error) {
+                console.error("Không thể xác minh phiên đăng nhập:", error);
+                await supabaseClient.auth.signOut();
+            }
+        }).catch(function(error) {
+            console.error("Không thể khôi phục phiên đăng nhập:", error);
+        });
+    }
+
+    const memberSearch = document.getElementById("memberSearch");
+    const memberSearchStatus = document.getElementById("memberSearchStatus");
+    memberCards = Array.from(document.querySelectorAll(".member-card"));
+    memberCards.forEach(function(card, index) {
+        card.dataset.memberNo = String(index + 1);
+        const role = card.querySelector("p");
+        if (role) {
+            role.classList.add("member-role");
+        }
+    });
+
+    async function loadMemberDirectory() {
+        if (!supabaseClient) {
+            return;
+        }
+        const { data, error } = await supabaseClient
+            .from("class_directory")
+            .select("member_no, display_name, role, bio, avatar_path")
+            .order("member_no");
+        if (error) {
+            memberDataStatus.hidden = false;
+            memberDataStatus.textContent =
+                "Hồ sơ thành viên chưa được cấu hình trên Supabase. Quản trị viên cần chạy tệp supabase-setup.sql.";
+            console.error("Không thể tải danh sách hồ sơ:", error);
+            return;
+        }
+        data.forEach(renderMemberRecord);
+        memberDataStatus.hidden = true;
+    }
+
+    loadMemberDirectory();
+
+    function validateMemoryFile(file) {
+        const imageTypes = ["image/jpeg", "image/png", "image/webp"];
+        const videoTypes = ["video/mp4", "video/webm", "video/quicktime"];
+        const isImage = imageTypes.includes(file.type);
+        const isVideo = videoTypes.includes(file.type);
+        if (!isImage && !isVideo) {
+            throw new Error("Định dạng chưa được hỗ trợ. Hãy chọn JPG, PNG, WebP, MP4, WebM hoặc MOV.");
+        }
+        const maxSize = isImage ? 10 * 1024 * 1024 : 50 * 1024 * 1024;
+        if (file.size > maxSize) {
+            throw new Error(isImage ? "Ảnh vượt quá giới hạn 10 MB." : "Video vượt quá giới hạn 50 MB.");
+        }
+        return isImage ? "image" : "video";
+    }
+
+    function renderCommunityMemory(memory) {
+        const card = document.createElement("article");
+        card.className = "memory-card community-memory-card";
+
+        const mediaFrame = document.createElement("div");
+        mediaFrame.className = "memory-image";
+        const mediaUrl = supabaseClient.storage.from("class-memories")
+            .getPublicUrl(memory.media_path).data.publicUrl;
+        let media;
+        if (memory.media_type === "video") {
+            media = document.createElement("video");
+            media.controls = true;
+            media.playsInline = true;
+            media.preload = "metadata";
+            media.setAttribute("aria-label", memory.title);
+        } else {
+            media = document.createElement("img");
+            media.alt = memory.title;
+            media.loading = "lazy";
+        }
+        media.src = mediaUrl;
+        mediaFrame.appendChild(media);
+
+        const expandButton = document.createElement("button");
+        expandButton.className = "media-expand";
+        expandButton.type = "button";
+        expandButton.setAttribute("aria-label", "Mở rộng " + memory.title);
+        expandButton.textContent = "⤢";
+        mediaFrame.appendChild(expandButton);
+
+        const info = document.createElement("div");
+        info.className = "memory-info";
+        const title = document.createElement("h3");
+        title.textContent = memory.title;
+        const caption = document.createElement("p");
+        caption.textContent = memory.caption || "Một khoảnh khắc đẹp của lớp 12T1.";
+        const date = document.createElement("small");
+        date.className = "memory-date";
+        date.textContent = new Date(memory.created_at).toLocaleDateString("vi-VN");
+        const shareButton = document.createElement("button");
+        shareButton.className = "share-memory";
+        shareButton.type = "button";
+        shareButton.textContent = "Chia sẻ kỷ niệm";
+
+        info.append(title, caption, date, shareButton);
+        card.append(mediaFrame, info);
+        document.getElementById("memoryContainer").prepend(card);
+        window.refreshMemoryLightboxItems();
+    }
+
+    async function loadCommunityMemories() {
+        if (!supabaseClient) {
+            return;
+        }
+        const { data, error } = await supabaseClient
+            .from("class_memories")
+            .select("id, title, caption, media_path, media_type, created_at")
+            .order("created_at", { ascending: false });
+        if (error) {
+            memoryFeedStatus.hidden = false;
+            memoryFeedStatus.textContent = "Chưa tải được album cộng đồng. Vui lòng thử tải lại trang.";
+            console.error("Không thể tải album kỷ niệm:", error);
+            return;
+        }
+        data.forEach(renderCommunityMemory);
+    }
+
+    loadCommunityMemories();
+
+    memoryFile.addEventListener("change", function() {
+        resetMemoryUploadPreview();
+        memoryUploadMessage.textContent = "";
+        memoryUploadMessage.classList.remove("is-error");
+        const file = memoryFile.files[0];
+        if (!file) {
+            return;
+        }
+        try {
+            const mediaType = validateMemoryFile(file);
+            memoryPreviewObjectUrl = URL.createObjectURL(file);
+            const preview = document.createElement(mediaType === "video" ? "video" : "img");
+            preview.src = memoryPreviewObjectUrl;
+            if (mediaType === "video") {
+                preview.controls = true;
+                preview.playsInline = true;
+            } else {
+                preview.alt = "Xem trước kỷ niệm";
+            }
+            memoryFilePreview.appendChild(preview);
+            memoryFilePreview.hidden = false;
+        } catch (error) {
+            memoryFile.value = "";
+            memoryUploadMessage.textContent = error.message;
+            memoryUploadMessage.classList.add("is-error");
+        }
+    });
+
+    memoryUploadForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!supabaseClient || !currentUser) {
+            memoryUploadMessage.textContent = "Hãy đăng nhập bằng tài khoản thành viên để đăng kỷ niệm.";
+            memoryUploadMessage.classList.add("is-error");
+            return;
+        }
+        const file = memoryFile.files[0];
+        if (!file) {
+            memoryUploadMessage.textContent = "Vui lòng chọn ảnh hoặc video.";
+            memoryUploadMessage.classList.add("is-error");
+            return;
+        }
+
+        let uploadedPath = null;
+        let recordSaved = false;
+        let cleanupErrorMessage = "";
+        memoryUploadSubmit.disabled = true;
+        memoryUploadSubmit.textContent = "Đang tải lên...";
+        memoryUploadMessage.textContent = "Đang tải tệp lên, vui lòng không đóng cửa sổ...";
+        memoryUploadMessage.classList.remove("is-error");
+        try {
+            const mediaType = validateMemoryFile(file);
+            const extensionByType = {
+                "image/jpeg": "jpg",
+                "image/png": "png",
+                "image/webp": "webp",
+                "video/mp4": "mp4",
+                "video/webm": "webm",
+                "video/quicktime": "mov"
+            };
+            const fileName = crypto.randomUUID() + "." + extensionByType[file.type];
+            const filePath = currentUser.id + "/" + fileName;
+            const { error: uploadError } = await supabaseClient.storage
+                .from("class-memories")
+                .upload(filePath, file, {
+                    contentType: file.type,
+                    cacheControl: "3600",
+                    upsert: false
+                });
+            if (uploadError) {
+                throw uploadError;
+            }
+            uploadedPath = filePath;
+
+            const { data, error } = await supabaseClient
+                .from("class_memories")
+                .insert({
+                    owner_id: currentUser.id,
+                    title: memoryTitle.value.trim(),
+                    caption: memoryCaption.value.trim(),
+                    media_path: filePath,
+                    media_type: mediaType
+                })
+                .select("id, title, caption, media_path, media_type, created_at")
+                .single();
+            if (error) {
+                throw error;
+            }
+
+            recordSaved = true;
+            renderCommunityMemory(data);
+            closeMemoryUpload();
+            showToast("Đã thêm kỷ niệm vào album lớp.");
+        } catch (error) {
+            console.error("Không thể đăng kỷ niệm:", error);
+            if (uploadedPath && !recordSaved) {
+                const { error: cleanupError } = await supabaseClient.storage
+                    .from("class-memories")
+                    .remove([uploadedPath]);
+                if (cleanupError) {
+                    console.error("Không thể dọn tệp tải lên chưa được đăng:", cleanupError);
+                    cleanupErrorMessage = " Tệp đã tải lên nhưng chưa thể dọn khỏi kho lưu trữ.";
+                }
+            }
+            memoryUploadMessage.textContent =
+                "Không thể đăng kỷ niệm: " + error.message + cleanupErrorMessage;
+            memoryUploadMessage.classList.add("is-error");
+        } finally {
+            memoryUploadSubmit.disabled = false;
+            memoryUploadSubmit.textContent = "Đăng kỷ niệm";
+        }
+    });
+
+    profileAvatar.addEventListener("change", function() {
+        const file = profileAvatar.files[0];
+        profileMessage.textContent = "";
+        profileMessage.classList.remove("is-error");
+        if (!file) {
+            showProfileAvatar(currentMember ? currentMember.avatar_path : "");
+            return;
+        }
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+            profileAvatar.value = "";
+            profileMessage.textContent = "Chỉ hỗ trợ ảnh JPG, PNG hoặc WebP.";
+            profileMessage.classList.add("is-error");
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            profileAvatar.value = "";
+            profileMessage.textContent = "Ảnh vượt quá giới hạn 5 MB.";
+            profileMessage.classList.add("is-error");
+            return;
+        }
+        showProfileAvatar(URL.createObjectURL(file));
+    });
+
+    async function compressAvatar(file) {
+        const bitmap = await createImageBitmap(file);
+        if (bitmap.width > 4096 || bitmap.height > 4096 || bitmap.width * bitmap.height > 16000000) {
+            bitmap.close();
+            throw new Error("Ảnh có độ phân giải quá lớn. Hãy chọn ảnh tối đa 16 megapixel.");
+        }
+        const maxSize = 512;
+        const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const context = canvas.getContext("2d");
+        if (!context) {
+            bitmap.close();
+            throw new Error("Trình duyệt không thể xử lý ảnh này.");
+        }
+        context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+
+        return new Promise(function(resolve, reject) {
+            canvas.toBlob(function(blob) {
+                if (!blob) {
+                    reject(new Error("Không thể tối ưu ảnh. Hãy chọn ảnh khác."));
+                    return;
+                }
+                resolve(blob);
+            }, "image/webp", 0.82);
+        });
+    }
+
+    profileForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!supabaseClient || !currentUser || !currentMember) {
+            profileMessage.textContent = "Phiên đăng nhập hoặc liên kết thành viên không còn hợp lệ. Hãy đăng nhập lại.";
+            profileMessage.classList.add("is-error");
+            return;
+        }
+
+        const displayName = profileName.value.trim();
+        if (!displayName) {
+            profileMessage.textContent = "Vui lòng nhập tên hiển thị.";
+            profileMessage.classList.add("is-error");
+            profileName.focus();
+            return;
+        }
+
+        const saveButton = profileForm.querySelector("[type='submit']");
+        const selectedFile = profileAvatar.files[0];
+        let newAvatarPath = null;
+        saveButton.disabled = true;
+        profileMessage.classList.remove("is-error");
+        profileMessage.textContent = "Đang lưu hồ sơ...";
+
+        try {
+            let avatarPath = currentMember.avatar_path;
+            if (selectedFile) {
+                const optimizedImage = await compressAvatar(selectedFile);
+                newAvatarPath = currentUser.id + "/avatar-" + Date.now() + ".webp";
+                const { error: uploadError } = await supabaseClient
+                    .storage
+                    .from("class-avatars")
+                    .upload(newAvatarPath, optimizedImage, {
+                        contentType: "image/webp",
+                        cacheControl: "3600",
+                        upsert: false
+                    });
+                if (uploadError) {
+                    throw uploadError;
+                }
+                avatarPath = newAvatarPath;
+            }
+
+            const { data, error } = await supabaseClient
+                .from("class_members")
+                .update({
+                    display_name: displayName,
+                    bio: profileBio.value.trim(),
+                    avatar_path: avatarPath
+                })
+                .eq("auth_user_id", currentUser.id)
+                .select("member_no, auth_user_id, display_name, role, bio, avatar_path")
+                .maybeSingle();
+            if (error) {
+                throw error;
+            }
+            if (!data) {
+                throw new Error("Hồ sơ chưa được liên kết với thành viên. Hãy nhờ quản trị viên hỗ trợ.");
+            }
+
+            const oldAvatarPath = currentMember.avatar_path;
+            currentMember = data;
+            setSignedIn(data.display_name, data);
+            renderMemberRecord(data);
+            closeProfile();
+            showToast("Đã cập nhật hồ sơ thành viên.");
+
+            if (oldAvatarPath && oldAvatarPath !== data.avatar_path &&
+                oldAvatarPath.indexOf(currentUser.id + "/") === 0) {
+                const { error: removeError } = await supabaseClient
+                    .storage
+                    .from("class-avatars")
+                    .remove([oldAvatarPath]);
+                if (removeError) {
+                    console.error("Không xóa được ảnh đại diện cũ:", removeError);
+                }
+            }
+        } catch (error) {
+            console.error("Không thể lưu hồ sơ thành viên:", error);
+            if (newAvatarPath) {
+                const { error: cleanupError } = await supabaseClient
+                    .storage
+                    .from("class-avatars")
+                    .remove([newAvatarPath]);
+                if (cleanupError) {
+                    console.error("Không thể dọn ảnh tải lên chưa sử dụng:", cleanupError);
+                }
+            }
+            profileMessage.textContent =
+                "Không thể lưu hồ sơ: " + error.message + " Hãy kiểm tra cấu hình Supabase.";
+            profileMessage.classList.add("is-error");
+        } finally {
+            saveButton.disabled = false;
+        }
+    });
+
+    function normalizeText(value) {
+        return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("vi");
+    }
+
+    memberSearch.addEventListener("input", function() {
+        const query = normalizeText(memberSearch.value.trim());
+        let visibleCount = 0;
+        memberCards.forEach(function(card) {
+            const matches = normalizeText(card.textContent).includes(query);
+            card.hidden = !matches;
+            if (matches) {
+                visibleCount += 1;
+            }
+        });
+        memberSearchStatus.textContent = query
+            ? "Tìm thấy " + visibleCount + " thành viên."
+            : memberCards.length + " thành viên trong lớp.";
+    });
+    memberSearchStatus.textContent = memberCards.length + " thành viên trong lớp.";
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("memories-theme");
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-theme");
+    }
+    function updateThemeButton() {
+        const dark = document.body.classList.contains("dark-theme");
+        themeToggle.textContent = dark ? "☀️" : "🌙";
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        themeToggle.setAttribute("aria-label", dark ? "Bật giao diện sáng" : "Bật giao diện tối");
+    }
+    updateThemeButton();
+    themeToggle.addEventListener("click", function() {
+        document.body.classList.toggle("dark-theme");
+        const dark = document.body.classList.contains("dark-theme");
+        localStorage.setItem("memories-theme", dark ? "dark" : "light");
+        updateThemeButton();
+    });
+
+    document.addEventListener("click", async function(event) {
+        const button = event.target.closest(".share-memory");
+        if (!button) {
+            return;
+        }
+        const card = button.closest(".memory-card");
+        const title = card.querySelector("h3").textContent;
+        const shareData = {
+            title: title + " | 12T1 - Our Memories",
+            text: card.querySelector(".memory-info p").textContent,
+            url: window.location.href.split("#")[0] + "#memories"
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(shareData.url);
+                showToast("Đã sao chép liên kết kỷ niệm.");
+            } else {
+                showToast("Trình duyệt này chưa hỗ trợ chia sẻ liên kết.");
+            }
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                console.error("Không thể chia sẻ kỷ niệm:", error);
+                showToast("Không thể chia sẻ kỷ niệm. Hãy thử lại.");
+            }
+        }
+    });
+
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", function() {
+        backToTop.classList.toggle("is-visible", window.scrollY > 500);
+    }, { passive: true });
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+});
+</script>
+    </body>
+</html>
